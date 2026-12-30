@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: bytequest-ashenknight
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --ignore-scripts --omit=dev
+    startCommand: node server.mjs
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: "22.24.0"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false

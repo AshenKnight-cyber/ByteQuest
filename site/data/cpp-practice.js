@@ -1,0 +1,18 @@
+export default `int main() { std::cout ^<< ^"Byte"; }|With iostream, what prints?|Byte|cout|Replace the string with 2 + 4. Output?|6|24|+cout belongs to std.|Which symbol qualifies a namespace?|::|..
+int n = 8;~std::cout << ^n - 2^;|Output?|6|8|Change n to 5. Output?|3|7|-An int stores fractional parts.|Which initializes a number?|int x = 2;|x int 2;
+double n = 7 ^/ ^2.0;~std::cout << n;|Result?|3.5|3|Change 2.0 to 2. Result?|3|3.5|+The division happens before assignment.|Which operand is floating point?|2.0|2
+std::string s = "Co";~std::cout << s ^+ ^"de";|What prints?|Code|Co de|Replace de with me. Result?|Come|Code|-A space is added automatically.|Which header supplies std::string?|string|vector
+const int size ^= ^3;~std::cout << size * 2;|What prints?|6|3|Set the initial value to 4. Output?|8|6|+A constant can be read multiple times.|Which action is forbidden?|Reassign size|Print size
+int price = 5;~std::cout << "Pay " ^<< ^price * 3;|Output?|Pay 15|Pay 53|Change quantity to 2. Total?|10|7|-Each insertion adds a space on its own.|Which operation runs before output here?|Multiplication|Subtraction
+bool ok = 6 ^> ^6;~if (ok) std::cout << "Win";|Does Win print?|No|Yes|Replace > with >=. New value?|true|false|+A bool can represent false.|Which means strictly less than?|<|<=
+int n = 1;~std::cout << (n ^? ^"On" : "Off");|What appears?|On|Off|Make n zero. Result?|Off|On|-Both choices are printed.|Which token separates the two choices?|:|?
+for (int i = 2; i <= 4; ^++i^) std::cout << i;|What prints?|234|23|Change <= to <. Output?|23|234|+The final test fails at 5.|How many times is the body entered originally?|3|2
+std::vector<int> a{8, 3};~std::cout << a.^at^(0);|What prints?|8|3|Use index 1. Output?|3|8|-The vector has a valid index 2.|Which member checks the index?|at|size
+std::vector<int> a{2};~a.^push_back^(6);~std::cout << a.size();|How many elements now?|2|6|Append 6 again. New size?|3|2|+A vector can hold repeated values.|Which item is last?|6|2
+std::vector<int> v{2, 4};~int sum = 1;~for (int x ^: ^v) sum += x;|Final sum?|7|6|Start at 0. Result?|6|7|-The loop consumes and erases each value.|Which name holds each item?|x|sum
+int half(int n) { ^return ^n / 2; }|What is half(8)?|4|16|What is half(9)?|4|4.5|+Both operands are integers.|Which word gives a result back?|return|print
+int bump(int x) { ^return ^x + 1; }~int main() { int n = 2; bump(n); std::cout << n; }|What prints?|2|3|Use n = bump(n) instead. Result?|3|2|-A value parameter automatically updates its caller.|Which value does bump(2) return?|3|2
+void reset(int^& ^x) { x = 0; }~int main() { int n = 4; reset(n); std::cout << n; }|What prints?|0|4|Remove the ampersand. Output?|4|0|+The function returns no value.|What does x refer to here?|The caller’s n|A new file
+struct Pair { int a; int b; };~int main() { Pair p{5, 1}; std::cout << p.^a^; }|What prints?|5|1|Change a to b in the output. Result?|1|5|-The two fields always have equal values.|Which symbol accesses a field on p?|.|::
+struct Box { int n = 1; void add() { ^++n^; } };~int main() { Box b; b.add(); std::cout << b.n; }|What prints?|2|1|Call add twice before printing. Result?|3|2|+Each instance has its own n.|Which calls the method?|b.add()|Box.add
+struct Hero { int xp = 2; void earn(int n) { xp ^+= ^n; } };~int main() { Hero h; h.earn(4); std::cout << h.xp; }|What prints?|6|4|Use assignment instead of +=. Output?|4|6|-A new hero starts at zero in this example.|After two original earn(4) calls what is xp?|10|8`

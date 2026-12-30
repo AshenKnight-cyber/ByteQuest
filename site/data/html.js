@@ -1,0 +1,26 @@
+export default [
+['HTML basics','Give a web page its first heading, paragraphs and links.',`
+The main heading|HTML tags describe the role of content. A matching pair surrounds the text. Use h1 for a page’s main heading.|<[[h1]]>My first page</h1>|h4|p|Which tag closes this heading?|</h1>|<h1>|<h1/>|A slash before the tag name marks the end.
+Paragraphs|Each paragraph groups related sentences. Write a closing paragraph tag before starting a new paragraph.|<p>Hello![[</p>]]~<p>Welcome.</p>|</h1>|<div>|How many paragraphs are here?|Two|One|Three|There are two opening p tags, each with its own text.
+Important words|Nest a strong element inside a paragraph to mark important text. Close the inner element first.|<p>Save <[[strong]]>now</strong>.</p>|p|bold|Which word has strong importance?|now|Save|Both|Only now is inside the strong tags.
+Links|An anchor connects pages. Put its destination in the href attribute between quotes.|<a [[href]]="/about">About us</a>|src|alt|What will the visitor read?|About us|/about|href|The text between the tags is the clickable label.
+Pictures|An img element uses src for the image address and alt for a text alternative. A decorative image can use an empty alt.|<img src="kite.jpg" [[alt]]="Red kite">|href|link|Which value describes the picture?|Red kite|kite.jpg|img|The alternative describes the image’s meaning if it cannot be seen.
+Project · profile card|A profile needs a clear heading, short bio and contact link. Use a mailto address for an email action.|<h1>Rae</h1>~<p>I draw maps.</p>~<a href="[[mailto:]]rae@example.org">Email Rae</a>|https://|tel:|What is the link intended to open?|An email app|A photo|A phone dialer|mailto asks the configured email app to start a message.
+`],
+['Page structure','Build a page that both people and screen readers can navigate.',`
+Document language|The root html element wraps the entire page. lang tells reading software how to pronounce the text.|<html [[lang]]="en">~  <body>Hello</body>~</html>|type|src|What does en indicate?|English|Encoding|End of page|A language code identifies the document language.
+Page metadata|The head stores page information. The title appears in the browser tab. Visible content goes in body.|<head><[[title]]>Trail notes</title></head>~<body>Day one</body>|h1|body|What appears in the tab?|Trail notes|Day one|head|The browser uses title for the tab label.
+Make a list|Use ul for an unordered list. Wrap every item in its own li element.|<ul>~  <[[li]]>Map</li>~  <li>Tent</li>~</ul>|p|ul|Which element makes a numbered list by default?|ol|ul|li|An ordered list uses ol, with the same li children.
+Navigation|Use nav to mark a central set of links. Link labels should describe the destination.|<[[nav]]>~  <a href="/trails">Trails</a>~</nav>|link|footer|Which label describes a destination better?|Trail map|Click here|More|A specific label still makes sense out of context.
+Landmarks|Place the page’s unique content in main. The header and footer can hold repeated site information.|<header>Field guide</header>~<[[main]]>Birds of the lake</main>~<footer>Credits</footer>|aside|nav|What is the unique content?|Birds of the lake|Credits|Field guide|main identifies the primary material.
+Project · contents|A fragment link jumps to a matching id on the same page. Put a hash before the target in href.|<a href="[[#]]kit">Packing list</a>~<h2 id="kit">Packing list</h2>|/|.|How many elements should share id kit?|One|Two|Any number|Unique ids let the browser find a single target.
+`],
+['Forms and input','Build a small registration form with usable controls.',`
+Text fields|An input can accept many kinds of data. Set its type to email for an address field.|<input type="[[email]]" name="contact">|number|date|What does name identify?|The submitted field key|The font|The label color|Form data associates a value with its name.
+Labels|A label’s for must match the input id. Clicking the label then focuses its control.|<label for="[[city]]">City</label>~<input id="city" name="place">|place|town|Which attribute connects to for?|id|name|type|The id links the label to one specific input.
+Required fields|A required input must have a value before normal browser submission. Validate on the server too.|<input name="team" [[required]]>|readonly|disabled|Can the browser check replace server validation?|No|Always|Only for text|The browser can help users, but the server must check incoming data.
+Choices|A select contains option elements. The visible label can differ from the submitted value.|<select name="size">~  <[[option]] value="s">Small</option>~</select>|input|li|What gets sent for Small?|s|Small|size|The selected option supplies its value.
+Buttons|A submit button sends a form. Use type button for an action that should not send it.|<form>~  <button type="[[submit]]">Join</button>~</form>|reset|button|Which type restores initial field values?|reset|submit|button|Reset returns the controls to their defaults.
+Project · registration|Set action to the destination and method to post to send values in the request body. This is a markup example only.|<form action="/join" method="[[post]]">~  <label>Name <input name="user" required></label>~  <button>Join</button>~</form>|get|send|Where should the form go?|/join|user|Name|action chooses the receiving URL.
+`]
+]

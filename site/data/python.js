@@ -1,0 +1,26 @@
+export default [
+['Python basics','Write a tiny program, name values and calculate a score.',`
+Hello, Python!|Python follows your instructions from top to bottom. The print function displays a value. Put text inside quotes and pass it between parentheses.|[[print]]("Hello, world!")|show|echo|What appears on the screen?|Hello, world!|"Hello, world!"|print|The quotes mark the edges of the text. They are not part of the output.
+Text and numbers|Quoted digits are text. Use matching double quotes here to print the code 007 with both leading zeros.|print([["007"]])|007|7|What type is "42"?|A string|An integer|A calculation|Quotes create a string, even if every character is a digit.
+Save a value|A variable gives a name to a value. One equals sign assigns the value on the right to the name on the left.|stars [[=]] 4~print(stars)|==|:|What does print("stars") display instead?|stars|4|Nothing|Quoting a name turns it into literal text.
+Score a point|Use + to add numbers. Python evaluates the right side before it replaces the old score.|score = 4~score = score [[+]] 1~print(score)|-|*|What is the final score?|5|4|41|Both values are numbers, so Python adds them.
+Split a reward|Use // for whole-number division rounded down. Split 17 coins into equal full shares for 5 players.|print(17 [[//]] 5)|/|%|How many coins are left over?|2|3|3.4|Five groups of three use 15 coins. The remainder is 17 % 5.
+Project · player card|An f-string puts values inside text. Add f before the opening quote to display the name and the points together.|name = "Sam"~points = 3 * 4~print([[f]]"{name}: {points}")|b|r|What does the card show?|Sam: 12|Sam: 3 * 4|{name}: {points}|The braces read the variables after multiplication.
+`],
+['Decisions and loops','Make choices and repeat actions with a few lines of code.',`
+True or false|A comparison produces True or False. Use >= to check that a player has at least five stars.|stars = 5~print(stars [[>=]] 5)|>|==!|What is printed?|True|False|5|At least includes the boundary value itself.
+Open the gate|An if statement runs an indented block only when its condition is true. End the condition with a colon.|keys = 1~if keys > 0[[:]]~    print("Open")|;|,|What if keys is zero?|No output|Open|False|Zero is not greater than zero, so the body is skipped.
+Another way|Use else for the fallback when an if condition is false. Align it with the if.|energy = 0~if energy > 0:~    print("Run")~[[else]]:~    print("Rest")|then|otherwise|Which message appears?|Rest|Run|Both|The condition fails and Python chooses the fallback.
+Count with range|A for loop visits each value from a sequence. A single argument to range gives an exclusive stop, starting at zero.|[[for]] i in range(3):~    print(i)|while|loop|Which values appear in order?|0, 1, 2|1, 2, 3|0, 1, 2, 3|The stop value 3 is excluded.
+Countdown|A while loop repeats while its condition stays true. Decrease the counter on each pass so the loop finishes.|n = 3~while n > 0:~    print(n)~    n [[-=]] 1|+=|*=|Which number prints last?|1|0|3|After printing 1, the loop subtracts one and the next test fails.
+Project · skip a tile|continue skips the rest of the current pass. Leave out tile 2 and print all the other tile numbers.|for tile in range(1, 5):~    if tile == 2:~        [[continue]]~    print(tile)|break|pass|Which tiles print?|1, 3, 4|1|1, 2, 3, 4|break would end the loop. continue moves on to 3.
+`],
+['Data and functions','Organize a backpack and build a reusable score calculator.',`
+Lists|A list holds items in order. The first position is zero. Read the second color with its index.|colors = ["red", "blue"]~print(colors[ [[1]] ])|0|2|What is the last valid index of four items?|3|4|1|Counting starts at zero and ends at the length minus one.
+Add an item|append adds one item at the end of a list. len counts the items.|bag = ["key"]~bag.[[append]]("map")~print(len(bag))|push|add|How many items are in bag?|2|1|3|The original key stays and the map is added.
+Look up a key|Dictionaries associate keys with values. Use the quoted key to read the player's health.|player = {"hp": 8, "xp": 5}~print(player[ [["hp"]] ])|"xp"|0|Which value is printed?|8|5|hp|The dictionary maps the key hp to 8.
+Define a function|Start a reusable function with def. Parameters name the values that arrive when you call it.|[[def]] greet(name):~    print("Hi", name)~greet("Kai")|func|function|When does the greeting print?|When greet is called|When def is read|Every second|Defining the function stores its instructions for later.
+Send a value back|return gives a computed value back to the caller. Use the result in another calculation.|def twice(n):~    [[return]] n * 2~print(twice(3) + 1)|print|yield|What number is printed?|7|8|6|twice returns 6 and the caller adds one.
+Project · team score|Accumulate a running total in a loop. Return it after the loop finishes. Include every item once.|def total(scores):~    result = 0~    for n in scores:~        result [[+=]] n~    return result~print(total([2, 4, 6]))|=|-=|What would total([]) return?|0|None|An error|An empty list skips the loop. The initial zero is still returned.
+`]
+]

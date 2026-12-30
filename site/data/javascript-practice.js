@@ -1,0 +1,18 @@
+export default `console.^log^("Hi");|What is printed?|Hi|"Hi"|Change the argument to 2 + 3. Result?|5|23|-Console output replaces the page body.|What separates console from log?|A dot|A colon
+const city ^= ^"Lima";~console.log(city);|Which text appears?|Lima|city|What if the call uses "city" instead?|city|Lima|+const needs an initial value.|Which binding allows reassignment?|let|const
+let x = 8;~x ^-= ^3;~console.log(x);|What is x?|5|11|Repeat the update once. Result?|2|5|-The update leaves x unchanged.|Which adds one?|x++|x--
+console.log(^Number^("8") + 1);|What number prints?|9|81|Remove Number. What text appears?|81|9|+Digits inside quotes are text.|Which converts 5 to text?|String(5)|Number(5)
+console.log(4 ^=== ^4);|Which Boolean appears?|true|false|Quote the second 4. Result?|false|true|-Strict equality converts strings to numbers.|Which is strict inequality?|!==|!=
+const n = 2;~console.log("Level " ^+ ^(n + 1));|What is printed?|Level 3|Level 21|Remove the parentheses around n + 1. Result?|Level 21|Level 3|+Grouping changes the evaluation order.|Which operation multiplies?|*|+
+const x = 0;~if (x ^=== ^0) console.log("Start");|Does Start print?|Yes|No|Make x equal 1. What prints?|Nothing|Start|-An if must always have an else.|Where does the test go?|Parentheses|Quotes
+const a = [7, 4, 9];~console.log(a[ ^1^ ]);|Which number appears?|4|7|What is the last index?|2|3|+The array contains three numbers.|Which property counts items?|length|size()
+const pet = { name: "Dot", age: 3 };~console.log(pet.^name^);|Which value appears?|Dot|3|Which property gives 3?|age|name|-Property names ignore case.|What is pet.color here?|undefined|Dot
+let sum = 0;~for (const n ^of ^[1, 4]) sum += n;|Final sum?|5|14|Start with 2. New sum?|7|5|+Each iteration visits one value.|Which keyword declares the changing total?|let|const
+function plus(n) { ^return ^n + 3; }~console.log(plus(4));|What prints?|7|12|What is plus(plus(1))?|7|4|-A function must always print a result.|What happens without an explicit return here?|undefined|0
+const a = [1, 3];~console.log(a.^map^(x => x + 2));|What is the new array?|[3, 5]|[2, 6]|What is the original array afterward?|[1, 3]|[3, 5]|+map returns a new array.|Which keeps only matching elements?|filter|map
+const el = document.^querySelector^(".card");|What is selected?|First matching card|All cards|How do you select id card instead?|#card|card|-This method creates missing elements.|Which finds all matches?|querySelectorAll|querySelector
+const el = document.querySelector("p");~el.^textContent^ = "Hi";|Assume a paragraph exists. What does it say?|Hi|p|Set the value to "<b>Hi</b>". What is shown?|Literal tags and text|Only bold Hi|+Plain text assignment replaces previous content.|Which element is targeted?|First paragraph|Every paragraph
+button.^addEventListener^("click", () => console.log("Go"));|After three clicks, how many logs?|3|1|Before any click, how many logs?|0|1|-The callback runs immediately on registration.|Which event name listens for typing changes?|input|click
+box.classList.^toggle^("open");|Initially open. After one call?|Closed|Open|After two calls?|Open|Closed|+toggle can remove a class.|Which method always adds the class if missing?|add|remove
+const t = document.querySelector("input");~console.log(t.^value^);|The field contains 12. Which type is read?|String|Number|Which converts the text to a number?|Number(t.value)|String(t.value)|-A blank text field contains the number zero.|What represents a blank field?|Empty string|null
+let n = 1;~button.addEventListener("click", () => {~ n ^+= ^2;~});|After one click, what is n?|3|2|After three clicks?|7|6|+The listener keeps access to n.|What would reset n on every click?|Declaring n inside the handler|Declaring n outside`

@@ -1,0 +1,26 @@
+export default [
+['Design basics','Select elements and style a readable page.',`
+Your first style|CSS rules start with a selector, followed by declarations in braces. Target every paragraph by its tag name.|[[p]] { color: blue; }|.p|#p|Which property changes text color?|color|background|font-size|color controls the foreground text.
+Class selectors|A class can be reused on several elements. Prefix its name with a dot in CSS.|[[.]]badge { color: purple; }|#|@|Which HTML matches this rule?|<span class="badge">|<badge>|<span id="badge">|The dot looks up a class, not a tag or an id.
+Backgrounds|Give a card a colored surface with background-color. Hex colors use a leading hash.|.card { [[background-color]]: #ffe680; }|color|border-width|What part becomes yellow?|The background|The text|Only the border|A background fills the element behind its content.
+Type size|A rem uses the root font size. Use 2rem to make a title twice that size.|h1 { font-size: [[2rem]]; }|2px|0.5rem|If 1rem is 16px, how large is the title?|32px|18px|8px|Two times sixteen is thirty-two.
+Rounded corners|border-radius rounds corners. Larger values make softer corners up to the available space.|button { [[border-radius]]: 12px; }|border-color|margin|Which value removes rounding?|0|50%|32px|A zero radius gives square corners.
+Project · label|Combine declarations with semicolons. Give the label white text on dark navy and make the letters bold.|.label {~  color: white;~  background: navy;~  font-weight: [[700]];~}|100|1px|Which declaration controls the letters’ thickness?|font-weight|font-size|background|A weight of 700 usually selects bold.
+`],
+['Spacing and layout','Arrange cards with the box model, Flexbox and Grid.',`
+Inner space|Padding is the gap between content and border. Give the content breathing room inside its card.|.card { [[padding]]: 16px; }|margin|gap|Where is padding?|Inside the border|Outside the border|Between words|The background extends under the padding.
+Outer space|Margins separate an element from its neighbors. Two values set vertical then horizontal margins.|h2 { [[margin]]: 12px 8px; }|padding|color|What is the left margin?|8px|12px|20px|The second value applies to the left and right.
+Box sizing|With border-box, the declared width includes padding and borders. Fit a card into exactly 200px.|.card { width: 200px; padding: 10px;~  box-sizing: [[border-box]];~}|content-box|fill|Without borders, what width remains for content?|180px|200px|220px|Subtract 10px of padding from each side.
+Flex rows|Flexbox lays out children along one main axis. The default direction is a row.|.tools { display: [[flex]]; gap: 8px; }|block|none|What does gap separate?|Adjacent items|Letters|The page edges|gap adds space between items, not around the outside.
+Centering|In a horizontal flex row, justify-content aligns items horizontally. align-items controls the cross axis.|.row { display: flex;~  [[justify-content]]: center;~}|align-items|color|Which property centers the row’s items vertically?|align-items|width|font-weight|In a row the cross axis is vertical.
+Project · gallery|Grid divides a container into tracks. Each fr takes a share of remaining room. Make two equal columns.|.gallery { display: grid;~  grid-template-columns: [[1fr 1fr]];~  gap: 10px;~}|1fr|2fr 1fr|At 410px wide with a 10px gap, how wide is each column?|200px|205px|400px|After the gap, 400px remains for two equal tracks.
+`],
+['Responsive styles','Adapt layouts and interactions to different devices.',`
+Fluid images|max-width places a cap on size. Let an image shrink with its parent while height auto preserves proportions.|img { max-width: [[100%]]; height: auto; }|100px|200%|What does 100% refer to here?|The containing block’s width|The screen height|The font size|A percentage width is relative to its containing block.
+Limit line length|Use min to take the smaller of two values. Keep text within its parent and at most 60ch wide.|article { width: [[min]](100%, 60ch); }|max|rgb|What if the parent is narrower than 60ch?|Use 100%|Force 60ch|Hide text|min selects the smaller available width.
+Breakpoints|A media query applies rules only when its condition matches. Switch to two columns from 700px upward.|@media ([[min-width]]: 700px) {~  .grid { grid-template-columns: 1fr 1fr; }~}|max-width|height|Does the query match at 700px?|Yes|No|Only in portrait|min-width includes its boundary.
+Keyboard focus|Give keyboard users a visible focus indicator. A pseudo-class starts with a colon.|button:[[focus-visible]] { outline: 3px solid navy; }|hover|disabled|Which interaction needs a visible focus ring?|Tab navigation|Page loading|Closing the browser|The ring shows which control will receive a keyboard action.
+Theme variables|Custom properties start with two dashes. Read a stored color using var.|:root { --accent: indigo; }~a { color: [[var]](--accent); }|url|attr|What is the link color?|Indigo|Black|Transparent|The link reads the inherited accent value.
+Project · motion settings|Some people prefer less animation. Respect their preference with a media feature that can turn motion off.|@media (prefers-reduced-motion: [[reduce]]) {~  .logo { animation: none; }~}|none|fast|Who gets the static logo?|People requesting reduced motion|Only phone users|Everyone|The rule applies when the matching user preference is set.
+`]
+]

@@ -1,0 +1,26 @@
+export default [
+['First C program','See how a C program starts, stores values and prints results.',`
+Hello, C!|A compiler translates C source into a program. Execution starts in main. The stdio.h header declares puts, which prints a line of text.|#include <stdio.h>~int [[main]](void) {~    puts("Hello!");~    return 0;~}|start|run|What text appears?|Hello!|main|0|puts writes the text. The return value is a status for the operating system.
+End a statement|The next examples show statements inside main with stdio.h included. Finish each call with a semicolon.|puts("Ready")[[;]]~puts("Go");|:|,|How many output lines appear?|Two|One|Zero|Each puts call ends its output with a newline.
+Whole numbers|Declare a variable with a type before its name. Use int to store a small whole number. %d tells printf to format an int.|[[int]] lives = 3;~printf("%d", lives);|string|text|What appears?|3|lives|%d|printf replaces the placeholder with the value.
+Decimal numbers|Use double to hold fractional values. A precision of one in %.1f prints one digit after the decimal point.|[[double]] length = 2.5;~printf("%.1f", length);|int|char|What appears?|2.5|2|2.50|The double holds the fraction and %.1f requests a single decimal place.
+A character|Use single quotes for a character and %c to print it. Double quotes form a string instead.|char grade = [['A']];~printf("%c", grade);|"A"|A|Which format prints a character?|%c|%d|%f|The c conversion writes one character.
+Project · coin split|Dividing integers drops the fractional part toward zero. Use % to find the leftover coins.|int coins = 17;~printf("%d each, %d left", coins / 5, coins [[%]] 5);|/|*|What is printed?|3 each, 2 left|3 each, 3 left|2 each, 5 left|Three full shares per person use 15 coins.
+`],
+['Branches and loops','Learn comparisons, braces and counters.',`
+Equality|Use == to compare two values. A single equals sign assigns a value. Here we want to test for zero.|int tickets = 0;~if (tickets [[==]] 0) { puts("Sold out"); }|=|!=|What is printed?|Sold out|0|No output|The comparison is true, so the block runs.
+Choose a branch|An else block runs when the preceding if test fails. The braces group the statements in each branch.|int n = 5;~if (n % 2 == 0) { puts("Even"); }~[[else]] { puts("Odd"); }|otherwise|then|Which word appears?|Odd|Even|Both|Five leaves a remainder of one when divided by two.
+Two tests|Logical AND requires both conditions. Check that a number is within the inclusive range 1 through 5.|int n = 3;~if (n >= 1 [[&&]] n <= 5) { puts("Inside"); }|==|+|Which value would fail the check?|6|1|5|Six exceeds the upper boundary.
+Count up|A for loop has a start, a condition and an update. Use ++ to increase i after each pass.|for (int i = 0; i < 3; i[[++]]) {~    printf("%d", i);~}|--|+=2|What appears without spaces?|012|123|0123|The condition fails as soon as i reaches three.
+Count down|while checks its condition before each iteration. Decrease n so that the test eventually fails.|int n = 3;~while (n > 0) {~    printf("%d", n);~    n[[--]];~}|++|+=1|What is the final value of n?|0|1|3|The last pass prints 1 and decrements it to zero.
+Project · stop signal|Use break to exit a loop immediately. Stop before printing tile number 4.|for (int i = 1; i <= 6; i++) {~    if (i == 4) [[break]];~    printf("%d", i);~}|continue|i++|What appears?|123|12356|1234|break ends the entire loop before the next print.
+`],
+['Arrays and functions','Read stored data and turn calculations into functions.',`
+Array positions|An array groups values of one type. Count from zero and read the middle of three elements.|int values[3] = {4, 7, 9};~printf("%d", values[ [[1]] ]);|0|2|Which is the last valid position?|2|3|1|The valid indices are 0, 1 and 2. Never access an index beyond the array.
+Visit each item|Use a strict upper bound when iterating over three items. Running one extra pass could read outside the array.|int a[3] = {2, 4, 6};~for (int i = 0; i [[<]] 3; i++) printf("%d", a[i]);|<=|>|How many items print?|3|4|2|The loop visits exactly indices 0 through 2.
+Strings|A C string is a character sequence ending with a zero byte. Use %s to display the whole string.|char name[] = "Ada";~printf("[[%s]]", name);|%c|%d|How many bytes does this array hold?|4|3|2|The three letters are followed by a terminating zero byte.
+Addresses|The address-of operator gives the location of a variable. A pointer stores that address. Use * to read the pointed-to value.|int score = 8;~int *p = [[&]]score;~printf("%d", *p);|*|!|What is printed?|8|An address|0|The expression *p reads the int stored at the address.
+Function results|Define a helper before main. Its first int is the result type. Use return to send back the square.|int square(int n) { [[return]] n * n; }~int main(void) { printf("%d", square(4)); }|yield|send|What is printed?|16|8|4|The parameter receives 4 and multiplication gives 16.
+Project · high score|Track the highest value seen so far. Start with the first item and replace it only when a larger value appears.|int scores[] = {4, 9, 6};~int best = scores[0];~for (int i = 1; i < 3; i++) {~    if (scores[i] [[>]] best) best = scores[i];~}~printf("%d", best);|<|==|Which value wins?|9|6|4|Nine replaces four. Six is smaller, so the best stays nine.
+`]
+]

@@ -1,0 +1,26 @@
+export default [
+['JavaScript basics','Use a browser’s programming language to track a score.',`
+First message|JavaScript can write messages to the developer console. Call the log method with text in quotes.|console.[[log]]("Ready");|write|say|Where does Ready appear?|Developer console|Page title|Address bar|console.log is for console output.
+Name a value|Use const when the name should keep the same binding. Assign the initial value with one equals sign.|[[const]] name = "Byte";~console.log(name);|constant|val|What is logged?|Byte|name|const|The unquoted name reads the stored text.
+Change a score|A let binding can be reassigned. Add two to the score and store it back.|[[let]] score = 3;~score += 2;~console.log(score);|const|fixed|What is the new score?|5|32|3|Both values are numbers. += adds and updates the binding.
+Text or number|The plus operator joins text if either side is a string. Convert the text to a number to calculate a sum.|console.log([[Number]]("7") + 2);|String|Boolean|What does "7" + 2 produce without conversion?|The string "72"|The number 9|An error|The left side is text, so the number is converted to text too.
+Compare values|Strict equality compares values without converting their types. Use three equals signs.|console.log(5 [[===]] "5");|==|=|What is logged?|false|true|5|A number and a string have different types.
+Project · welcome banner|Build a message with the player name and calculated points. Join the text with +.|const user = "Ari";~const points = 2 * 5;~console.log(user [[+]] ": " + points);|-|*|What appears in the console?|Ari: 10|Ari: 25|user: points|Multiplication runs first, then the pieces join into one string.
+`],
+['Data and logic','Choose actions, work with lists and reuse calculations.',`
+Choose an action|An if condition goes inside parentheses. The block in braces runs when the condition is true.|const lives = 2;~[[if]] (lives > 0) { console.log("Play"); }|when|switch|If lives is zero, what happens?|Nothing prints|Play prints|Zero prints|Zero is not greater than zero.
+Arrays|Arrays store ordered items. Start counting at zero to read the first item.|const bag = ["map", "key"];~console.log(bag[ [[0]] ]);|1|2|What is bag.length?|2|1|0|Length counts all items, regardless of their indexes.
+Objects|An object stores named properties. A dot reads a property using its exact name.|const player = { xp: 12, level: 2 };~console.log(player.[[xp]]);|level|points|What is logged?|12|2|undefined|The xp property exists and holds 12.
+Loop over values|A for...of loop provides each item in an iterable. Accumulate the numbers into total.|let total = 0;~for (const n [[of]] [2, 3]) { total += n; }~console.log(total);|in|from|What is the total?|5|23|1|The loop adds the values 2 and 3.
+Functions|A function groups instructions. Use return to give the result back to the caller.|function triple(n) { [[return]] n * 3; }~console.log(triple(4));|send|yield|What is triple(2) + 1?|7|9|5|The function gives back 6, then one is added.
+Project · double rewards|map creates a new array by applying a function to each element. The arrow separates a parameter from its result.|const rewards = [2, 5];~const bonus = rewards.[[map]](n => n * 2);~console.log(bonus);|filter|find|What does bonus contain?|[4, 10]|[2, 5]|[7]|Each reward is doubled separately.
+`],
+['Interactive pages','Connect JavaScript to elements and user actions.',`
+Find an element|The document object represents the page. querySelector takes a CSS selector. Find the element with id score.|const box = document.querySelector("[[#]]score");|.|@|What happens if nothing matches?|It returns null|It creates a div|It selects every element|A missing match returns null. Check before using it.
+Update a label|Use textContent to set plain text inside an element. Assume a heading is already present.|const title = document.querySelector("h1");~title.[[textContent]] = "Welcome";|textColor|className|What changes?|Heading text|Browser address|Page width|The selected node’s text becomes Welcome.
+Listen for events|An event listener waits for a named event. Pass a function to run each time a click happens.|const b = document.querySelector("button");~b.addEventListener("[[click]]", () => console.log("Hi"));|load|submit|How often does Hi print after two clicks?|Twice|Once|Never|The callback runs once per click.
+Change a class|classList.toggle adds a missing class or removes an existing class. Use this for an on-off switch.|document.body.classList.[[toggle]]("night");|add|remove|Starting without night, what happens after two calls?|Night is absent|Night stays on|Body is removed|The first call adds the class and the second removes it.
+Read form input|An input’s value contains its current text. Read it when the user acts.|const field = document.querySelector("input");~console.log(field.[[value]]);|label|textContent|What type is a text input’s value?|String|Boolean|Array|The current contents of a text field are a string.
+Project · click counter|Keep the count outside the listener so it survives between clicks. Increase by one before updating the label.|let count = 0;~const b = document.querySelector("button");~b.addEventListener("click", () => {~  count [[+=]] 1;~  b.textContent = count;~});|-=|*=|After three clicks, what is the label?|3|1|0|The same count binding is updated each time.
+`]
+]
