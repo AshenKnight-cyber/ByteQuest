@@ -97,7 +97,7 @@ export async function createAPI(url,secure){
     res.setHeader('Cache-Control','no-store')
     res.setHeader('Content-Type','application/json; charset=utf-8')
     const {pathname,searchParams}=new URL(req.url,origin)
-    const ip=process.env.RENDER==='true' ? String(req.headers['x-forwarded-for']||req.socket.remoteAddress).split(',').at(-1).trim() : secure&&process.env.BYTEQUEST_TRUST_PROXY==='1'?String(req.headers['x-real-ip']||req.socket.remoteAddress):req.socket.remoteAddress
+    const ip=process.env.RAILWAY_ENVIRONMENT_ID ? String(req.headers['x-real-ip']||req.socket.remoteAddress) : process.env.RENDER==='true' ? String(req.headers['x-forwarded-for']||req.socket.remoteAddress).split(',').at(-1).trim() : secure&&process.env.BYTEQUEST_TRUST_PROXY==='1'?String(req.headers['x-real-ip']||req.socket.remoteAddress):req.socket.remoteAddress
     const raw=req.headers.cookie?.split(/;\s*/).find(c=>c.startsWith(cookie+'='))?.slice(cookie.length+1)
     const token=raw?hash(raw):'',user=token&&await getSession(token),uid=user?.id
     const get=req.method==='GET'

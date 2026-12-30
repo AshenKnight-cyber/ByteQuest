@@ -4,11 +4,13 @@ import {extname} from 'node:path'
 import {createAPI} from './backend/api.mjs'
 
 const port=Number(process.env.PORT||process.env.BYTEQUEST_PORT||3141)
-const external=(process.env.BYTEQUEST_ORIGIN||process.env.RENDER_EXTERNAL_URL||'').replace(/\/$/,'')
-if(!external&&process.env.NODE_ENV==='production')throw Error('An HTTPS origin is required in production.')
+const railway=process.env.RAILWAY_PUBLIC_DOMAIN
+const external=(process.env.BYTEQUEST_ORIGIN||process.env.RENDER_EXTERNAL_URL||(railway?'https://'+railway:'')).replace(/\/$/,'')
+const awaitingDomain=!!process.env.RAILWAY_ENVIRONMENT_ID&&!external
+if(!external&&!awaitingDomain&&process.env.NODE_ENV==='production')throw Error('An HTTPS origin is required in production.')
 if(external&&(!external.startsWith('https://')||new URL(external).origin!==external))throw Error('Set BYTEQUEST_ORIGIN to an HTTPS origin without a path or trailing slash.')
-const address=external||'http://127.0.0.1:'+port
-const usingTestDB=!external&&process.env.NODE_ENV!=='production'&&process.env.BYTEQUEST_TEST_DB==='1'
+const address=external||(awaitingDomain?'Railway (waiting for a domain)':'http://127.0.0.1:'+port)
+const usingTestDB=!awaitingDomain&&!external&&process.env.NODE_ENV!=='production'&&process.env.BYTEQUEST_TEST_DB==='1'
 const db=usingTestDB?new (await import('@electric-sql/pglite')).PGlite():process.env.DATABASE_URL
 if(!db)throw Error('Set DATABASE_URL to a PostgreSQL connection string.')
 const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.woff2':'font/woff2'}
@@ -27,6 +29,7 @@ try{api=await createAPI(db,!!external)}
 catch(e){console.error('Database startup failed',e.code||e.name);process.exit(1)}
 const app=createServer({requestTimeout:15000,headersTimeout:10000},(req,res)=>{
   if(req.url==='/healthz'&&['HEAD','GET'].includes(req.method)){res.writeHead(200,{'Content-Type':'text/plain'});res.end('ok');return}
+  if(awaitingDomain){res.writeHead(503);res.end('Waiting for a public domain');return}
   const hosts=external?[new URL(external).host]:['127.0.0.1:'+port,'localhost:'+port]
   if(!hosts.includes(req.headers.host)){res.writeHead(403);res.end();return}
   const origin=external||'http://'+req.headers.host
@@ -44,7 +47,7 @@ const app=createServer({requestTimeout:15000,headersTimeout:10000},(req,res)=>{
   res.end(req.method==='HEAD'?undefined:body)
 })
 app.on('error',err=>{console.error('Could not start ByteQuest',err.code);process.exit(1)})
-app.listen(port,external?'0.0.0.0':'127.0.0.1',()=>{
+app.listen(port,external||awaitingDomain?'0.0.0.0':'127.0.0.1',()=>{
   console.log('ByteQuest is running at '+address)
   if(usingTestDB)console.log('Local smoke test only. The database is temporary.')
 })

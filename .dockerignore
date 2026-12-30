@@ -1,0 +1,8 @@
+*
+!site/
+!site/**
+!backend/
+!backend/**
+!package.json
+!package-lock.json
+!server.mjs

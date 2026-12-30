@@ -48,8 +48,10 @@ export async function database(url){
   const config=new URL(url)
   if(!['postgres:','postgresql:'].includes(config.protocol))throw Error('Invalid database type.')
   for(const key of ['sslmode','sslcert','sslkey','sslrootcert','ssl','channel_binding'])config.searchParams.delete(key)
+  // Railway's internal hostname is routed only inside this project's WireGuard network.
+  const internal=!!process.env.RAILWAY_ENVIRONMENT_ID && /^[a-z0-9-]+\.railway\.internal$/.test(config.hostname)
   const pool=new pg.Pool({
-    connectionString:config.toString(),ssl:{rejectUnauthorized:true},enableChannelBinding:true,
+    connectionString:config.toString(),ssl:internal?false:{rejectUnauthorized:true},enableChannelBinding:true,
     max:5,connectionTimeoutMillis:15000,idleTimeoutMillis:20000,query_timeout:20000
   })
   pool.on('error',e=>console.error('Idle database connection closed',e.code))
